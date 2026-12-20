@@ -1,27 +1,35 @@
-# DSH Go Fixed
+# DSH NEXT Remote Bridge
+
+**DSH NEXT 远程连接桥接插件** · 安装在电脑端 DSH NEXT，不是 DSH-Go 的修改版或补丁。
 
 让 DSH-Go 通过 SSH 连回电脑上**正在运行的 DSH NEXT**。手机保存一次 `127.0.0.1:3080` 和固定 Token，桌面端重启后仍用这组参数重新连接。不启动第二个 DSH，也不复制会话。
 
 > [!IMPORTANT]
 > **安装前，请先开启 DSH NEXT 自带的远程访问。** 插件只固定连接入口，不会自动开启桌面端的访问权限。仅启动 SSH 服务还不够。
 >
-> 在电脑上打开 **DSH NEXT 设置 → 浏览器与局域网**，按 v1.0.0 已实测可用的配置操作：
+> 在电脑上打开 **DSH NEXT 设置 → 浏览器与局域网**，按以下实测可用的配置操作：
 > 1. 开启 **允许在浏览器中打开**。如果开关不可用，先切换到兼容模式。
 > 2. 在可信网络中开启 **局域网访问（需要 HTTPS）**。
 > 3. 确认 **局域网 HTTPS 状态** 显示 **已就绪**，再用 DSH-Go 连接。
 >
 > 在实测的 Windows 环境中，关闭第二项后即使 SSH 登录成功，手机也无法访问当前桌面。开启第二项会同时提供局域网 HTTPS 入口；手机走 SSH 时，远端目标仍填 `127.0.0.1:3080`，不要改填局域网 HTTPS 地址。
 
-**[下载 Windows 完整包](https://github.com/yukinsnow/dsh-go-fixed/releases/download/v1.0.0/dsh-go-fixed-1.0.0-windows.zip)** · [仅下载插件 TGZ](https://github.com/yukinsnow/dsh-go-fixed/releases/download/v1.0.0/dsh-go-fixed-1.0.0.tgz) · [版本与校验值](https://github.com/yukinsnow/dsh-go-fixed/releases/tag/v1.0.0) · [反馈问题](https://github.com/yukinsnow/dsh-go-fixed/issues)
+**[下载 Windows 完整包](https://github.com/yukinsnow/dsh-next-remote-bridge/releases/download/v1.0.1/dsh-next-remote-bridge-1.0.1-windows.zip)** · [仅下载插件 TGZ](https://github.com/yukinsnow/dsh-next-remote-bridge/releases/download/v1.0.1/dsh-next-remote-bridge-1.0.1.tgz) · [版本与校验值](https://github.com/yukinsnow/dsh-next-remote-bridge/releases/tag/v1.0.1) · [反馈问题](https://github.com/yukinsnow/dsh-next-remote-bridge/issues)
 
 这是非官方社区插件。首次使用请选择 **Windows 完整包**。GitHub 自动生成的 Source code 压缩包只含源码，需要自行打包。
+
+## 从 DSH Go Fixed v1.0.0 升级
+
+v1.0.1 更换了名称和插件 ID。**先在电脑上禁用旧插件 `dsh-go-fixed`，再安装并启用 `dsh-next-remote-bridge`**，避免两个插件争用 3080。切换时手机连接会短暂断开。
+
+同一 Windows 账户下沿用原来的 `.dsh-go-fixed` 目录、固定 Token 和端口。无需重新初始化或修改手机配置，直接重连即可。若需回退，先停用新版，再启用旧版。
 
 ## 连接原理
 
 ```text
 手机 DSH-Go
   └─ SSH 隧道 → 电脑的 SSH 服务（通常为 22）
-                 └─ 127.0.0.1:3080  DSH Go Fixed
+                 └─ 127.0.0.1:3080  DSH NEXT Remote Bridge
                       └─ DSH NEXT 当前实例（动态 HTTP 端口）
 ```
 
@@ -40,7 +48,7 @@
 
 1. 下载并解压 Windows 完整包。用**运行 DSH NEXT 的同一个 Windows 账户**双击 `setup.cmd`，或在解压目录运行 `node setup.js`。
 2. 将显示的登录地址保存到密码管理器。`token=` 后面的 64 位十六进制字符串就是手机要填的 Token。它只显示一次，重复运行不会覆盖旧值。
-3. 打开 **DSH NEXT → 插件 → 添加插件**，在「包名或地址」中粘贴解压后 `dsh-go-fixed-1.0.0.tgz` 的完整路径，不要带引号。确认来源后安装并启用。若未加载，重启 DSH NEXT。
+3. 打开 **DSH NEXT → 插件 → 添加插件**，在「包名或地址」中粘贴解压后 `dsh-next-remote-bridge-1.0.1.tgz` 的完整路径，不要带引号。确认来源后安装并启用。若未加载，重启 DSH NEXT。
 4. 在电脑上用浏览器隐私窗口打开第 2 步的地址，检查是否进入原有 Profile。确认本机可用后再配置手机。
 
 ### 手机怎么填？

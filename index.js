@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import {homedir} from 'node:os'
 import {once} from 'node:events'
 
-export const name='dsh-go-fixed'
+export const name='dsh-next-remote-bridge'
 export const inject=['webServer']
 const host='127.0.0.1', port=3080
 // SSH clients may dynamically allocate their local end of the tunnel.
@@ -90,12 +90,12 @@ export function apply(ctx){
       }catch{return fail(503)}
     }
     server.listen({host,port,exclusive:true})
-    try{await once(server,'listening')}catch(e){ctx.logger.warn('DSH Go 3080 unavailable: '+e.code);return}
-    server.on('error',e=>ctx.logger.warn('DSH Go listener: '+e.code))
+    try{await once(server,'listening')}catch(e){ctx.logger.warn('DSH NEXT Remote Bridge 3080 unavailable: '+e.code);return}
+    server.on('error',e=>ctx.logger.warn('DSH NEXT Remote Bridge listener: '+e.code))
     return async()=>{
       const closed=new Promise(resolve=>server.close(resolve))
       for(const client of clients)client.destroy()
       await closed
     }
-  },'DSH Go loopback :3080')
+  },'DSH NEXT Remote Bridge loopback :3080')
 }

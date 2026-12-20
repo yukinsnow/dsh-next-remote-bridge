@@ -1,7 +1,8 @@
 {
-  "name":"dsh-go-fixed",
-  "version":"1.0.0",
-  "description":"DSH Go SSH loopback entry for DSH NEXT",
+  "name":"dsh-next-remote-bridge",
+  "version":"1.0.1",
+  "description":"DSH NEXT Remote Bridge｜DSH NEXT 远程连接桥接插件，为 DSH-Go 通过 SSH 访问当前桌面实例提供固定端口和持久化 Token。",
+  "repository":{"type":"git","url":"git+https://github.com/yukinsnow/dsh-next-remote-bridge.git"},
   "type":"module",
   "main":"./index.js",
   "dsh":{"bundle":{"patch":"./cordis.patch.yml"}},
