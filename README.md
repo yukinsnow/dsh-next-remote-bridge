@@ -2,6 +2,16 @@
 
 让 DSH-Go 通过 SSH 连回电脑上**正在运行的 DSH NEXT**。手机保存一次 `127.0.0.1:3080` 和固定 Token，桌面端重启后仍用这组参数重新连接。不启动第二个 DSH，也不复制会话。
 
+> [!IMPORTANT]
+> **安装前，请先开启 DSH NEXT 自带的远程访问。** 插件只固定连接入口，不会自动开启桌面端的访问权限。仅启动 SSH 服务还不够。
+>
+> 在电脑上打开 **DSH NEXT 设置 → 浏览器与局域网**，按 v1.0.0 已实测可用的配置操作：
+> 1. 开启 **允许在浏览器中打开**。如果开关不可用，先切换到兼容模式。
+> 2. 在可信网络中开启 **局域网访问（需要 HTTPS）**。
+> 3. 确认 **局域网 HTTPS 状态** 显示 **已就绪**，再用 DSH-Go 连接。
+>
+> 在实测的 Windows 环境中，关闭第二项后即使 SSH 登录成功，手机也无法访问当前桌面。开启第二项会同时提供局域网 HTTPS 入口；手机走 SSH 时，远端目标仍填 `127.0.0.1:3080`，不要改填局域网 HTTPS 地址。
+
 **[下载 Windows 完整包](https://github.com/yukinsnow/dsh-go-fixed/releases/download/v1.0.0/dsh-go-fixed-1.0.0-windows.zip)** · [仅下载插件 TGZ](https://github.com/yukinsnow/dsh-go-fixed/releases/download/v1.0.0/dsh-go-fixed-1.0.0.tgz) · [版本与校验值](https://github.com/yukinsnow/dsh-go-fixed/releases/tag/v1.0.0) · [反馈问题](https://github.com/yukinsnow/dsh-go-fixed/issues)
 
 这是非官方社区插件。首次使用请选择 **Windows 完整包**。GitHub 自动生成的 Source code 压缩包只含源码，需要自行打包。
@@ -24,9 +34,7 @@
 - Windows 电脑已安装支持本地插件、`webServer` 和 Token 登录的 DSH NEXT。插件运行时无第三方 npm 依赖；初始化脚本需要 Node.js（建议 22 或 24 LTS）。
 - 手机使用支持 SSH **附着已有 DSH Web 实例**的 DSH-Go 版本。电脑的 SSH 服务须允许本地端口转发，手机能通过可信网络或 VPN 到达它。首次连接请核实 SSH 主机指纹，优先使用密钥。
 - 安装前确认电脑的 `3080` 端口空闲。若已有其他程序监听，先解决冲突，不要向未知服务提交 Token。
-- 在 **DSH NEXT 设置 → 浏览器与局域网** 中开启 **允许在浏览器中打开**。若开关不可用，先检查桌面版是否要求兼容模式。
-
-> **v1.0.0 已知限制：** 有 Windows 环境反馈，只有同时开启「允许在浏览器中打开」和「局域网访问（需要 HTTPS）」才能连接，关闭后者会失败，具体原因尚未确认。插件本身不调用 DSH-Pocket。建议先只开浏览器访问；开启局域网 HTTPS 会另外开放桌面的网络入口，仅在信任该网络且接受此范围时使用。请勿把 `3080` 映射到公网。
+- 确认 DSH NEXT 自带的远程访问已按上方步骤开启，局域网 HTTPS 状态为「已就绪」。无需安装 DSH-Pocket，也无需把 `3080` 映射到公网。
 
 ## 首次安装
 
